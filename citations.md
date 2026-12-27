@@ -1,0 +1,42 @@
+---
+kind: sources
+---
+
+# Primary-source audit
+
+The theorem numbers follow the full reports. Quotation marks give short excerpts; displayed conditions transcribe the mathematical parts used in the proof. All sources below were fetched on 15 December 2026.
+
+## Hirahara and Nanashima
+
+*Learning in Pessiland via Inductive Inference*, FOCS 2023, ECCC TR23-100. Read the 89-page full report through the web PDF reader, including the formal definitions and both implications used here. The shell's ECCC downloads returned HTTP 502, so no raw-file digest is claimed. [Report](https://eccc.weizmann.ac.il/report/2023/100/) · [Conference DOI](https://doi.org/10.1109/FOCS57990.2023.00033)
+
+| Location (PDF pages) | Source excerpt or displayed condition | Consequence used |
+|---|---|---|
+| Theorem 2.3 (p. 6) | “There exists no infinitely-often one-way function.” | Its equivalent statement is average-case agnostic learning with a samplably selected hidden sampling program/advice. Theorem 2.3 calls itself informal. Its comparator may contain all functions. [Statement](https://eccc.weizmann.ac.il/report/2023/100/download/#page=6) |
+| Definition 6.6 (p. 23) | \(\Pr[A(f_n(x),1^n)\in f_n^{-1}(f_n(x))]\le1/p(n)\) | Every randomized PPT inverter and every polynomial \(p\) must have infinitely many lengths satisfying this inequality. [Definition](https://eccc.weizmann.ac.il/report/2023/100/download/#page=23) |
+| Definition 6.7 (p. 23) | “for infinitely many \(n\)” and distinguishing gap \(<1/p(n)\) | The quantifiers over each oracle PPT and each polynomial precede the length quantifier. The oracle maps \(n\) bits to \(n\) bits. [Definition](https://eccc.weizmann.ac.il/report/2023/100/download/#page=23) |
+| Theorem 6.8 (p. 23) | “if and only if an infinitely-often pseudorandom function exists” | The other side is existence of an i.o. OWF. HN explicitly state the length variant needed here. [Theorem](https://eccc.weizmann.ac.il/report/2023/100/download/#page=23) |
+| Definition 10.5 (pp. 65–66) | “for every sufficiently large \(n\)” and \(\mathbb E[l(h(x),y)]\le\mathrm{opt}_{\mathcal C}(S)+\epsilon\) | For each unknown distribution of samplers, all reciprocal-integer accuracy/confidence choices follow a single eventual length threshold. The success probability includes the sampler, its example oracle and learner randomness. [Definition](https://eccc.weizmann.ac.il/report/2023/100/download/#page=65) |
+| Theorem 10.6(2) (p. 66) | \(\mathcal F=\{f:\{0,1\}^n\to\{0,1\}^{b(n)}:n\in\mathbb N\}\), \(m(n,\epsilon,\delta)=O(s(n)\epsilon^{-2}\log\delta^{-1})\) | The “for all” over \(b,s,t,t'\) precedes the existence of an efficient learner for the entire resource class. Here \(t/s\) denotes time \(t\) and program length at most \(s\). The proof uses \(b=1\) and the unrestricted comparator; HKRR's group-circuit size is a different quantity. [Statement](https://eccc.weizmann.ac.il/report/2023/100/download/#page=66) |
+| Theorem 10.6(3) (p. 66) | \(1^{\langle b,s,t,t',2^\xi\rangle}\) (depth parameter renamed \(\xi\)) | The universal algorithm takes additional unary inputs. This does not remove the resource order in item (2) for a learner supplied only with examples and accuracy parameters. [Statement](https://eccc.weizmann.ac.il/report/2023/100/download/#page=66) |
+
+## Hébert-Johnson, Kim, Reingold and Rothblum
+
+*Calibration for the (Computationally-Identifiable) Masses*, arXiv:1711.08513v2, 16 March 2018. The conference title starts with *Multicalibration*. Read the 40-page full report, SHA-256 4291c49860bce2899e6922fee282be85baa862a3bc948eb002751a270b29c6a3. [Full report](https://arxiv.org/pdf/1711.08513.pdf) · [ICML publication](https://proceedings.mlr.press/v80/hebert-johnson18a.html)
+
+| Location (PDF pages) | Source excerpt or displayed condition | Consequence used |
+|---|---|---|
+| Definitions 2.8–2.9 (p. 18) | \(\lvert S_v(x)\rvert\ge\alpha\lambda\lvert S\rvert\), \(\left|\sum_{i\in S_v(x)}(x_i-p_i^*)\right|\le\alpha\lvert S_v(x)\rvert\) | Grid bins partition the score range; the last includes 1. The bin cutoff is relative to its parent group. [Definitions](https://arxiv.org/pdf/1711.08513.pdf#page=18) |
+| Claim 2.10 (p. 18) | \((\alpha+\lambda)\)-multicalibrated | Discretized calibration supplies ordinary calibration after discarding the small categories and moving the scores within bins. We use common bin midpoints and check the signed error explicitly. [Claim](https://arxiv.org/pdf/1711.08513.pdf#page=18) |
+| Definition 4.1 (pp. 28–29) | \(\langle c,y\rangle_D>\rho,\quad\langle h,y\rangle_D>\tau\) | A correlated signed concept promises a possibly improper correlated hypothesis for the same input law. [Definition](https://arxiv.org/pdf/1711.08513.pdf#page=28) |
+| Theorem 4.2 (p. 29) | \(\mathcal C'=\{S\in\mathcal C:\lvert S\rvert\ge\gamma N\}\), \(\rho\le\alpha^2\lambda\gamma/2\) | A weak learner gives binned calibration on the large groups in time \(O(T\,\mathrm{poly}(1/\alpha,1/\lambda,1/\gamma))\), with polynomially related \(\tau\). HKRR develop the proof for uniform individuals. Our expectation argument supplies general feature marginals. [Theorem](https://arxiv.org/pdf/1711.08513.pdf#page=29) |
+| Construction before Claim 4.3 (p. 30) | \(\Delta_i=(x_i-o_i)/2\) on \(X_v\); outside, “let \(\Delta_i=0\)” | The two signs of the masked residual retain the input marginal. The printed formula uses the current score \(x_i\) within its interval. The reference map's level-set conditioning and an unconditional substitution of the bin midpoint do not appear in this construction. [Proof](https://arxiv.org/pdf/1711.08513.pdf#page=30) |
+| Theorem 4.4 (p. 32) | \(\tau\le\min\{\rho-2\gamma,\rho/4-4\alpha\}\) | Ordinary calibration on the large groups gives a weak agnostic learner in \(O(T\,\mathrm{poly}(1/\tau))\) time. Its probability statement supplies no automatic guarantee on adaptive distributions of hidden keys. The proof here transfers confidence by postprocessing each good predictor on the actual keyed experiment. [Theorem](https://arxiv.org/pdf/1711.08513.pdf#page=32) |
+
+## Related work and scope
+
+- Gray, Hiroka and Hsieh, *Computationally Indistinguishable Learning*, arXiv:2612.08432v1, December 2026. Theorems 1.7–1.8 include “Every uniformly PPT-samplable distribution \(\mathcal D\) is CI-distribution-learnable.” The statistical hardness uses OWFs secure against PPT with SZK oracles. Theorems 1.10–1.11 use “infinitely-often PKE” for the statistical PAC lower bound and give computational PAC learning for time-bounded uniform randomized families. Checked the formal statements in §§5–6 as well. These are separations for experiments tested by bounded distinguishers. They give neither the present multicalibration equivalence nor HN's agnostic-learning equivalence. SHA-256 66e249acde5399271742fef14725b4b8267c5cc477a81dfa01ce2daa89dc963b. [Distribution results](https://arxiv.org/pdf/2612.08432#page=7) · [PAC results](https://arxiv.org/pdf/2612.08432#page=8) · [ECCC TR26-364](https://eccc.weizmann.ac.il/report/2026/364/)
+- Hu and Vadhan, *Generalized and Unified Equivalences between Hardness and Pseudoentropy*. Corollary 1.13 of **v2**, p. 12, concludes “circuit complexity \(\exp(\Omega(n))=\exp(\Omega(L))\)” on their \(L=n\) instance under multiaccuracy and weight-restricted calibration. The proof in this release uses two outcomes throughout, including inside the preliminary HN call. We checked v2 directly after identifying that the current arXiv download is v3. V2 SHA-256 0f4d0292fcda7137277d313e69e52fc19db35199a79e2b7e858d723c29f57818. [Corollary 1.13 in v2](https://arxiv.org/pdf/2507.05972v2#page=12)
+- Goldberg, Nanashima and Oliveira's Problem 5.8 asks about “a generic speedup for learning under the uniform distribution from random examples”. The broader class-by-class PRF flagship in the map is a research proposal. The problem statement neither formulates nor settles the Boolean mass-floor equivalence here. [Survey, Problem 5.8](https://arxiv.org/pdf/2610.16535)
+
+The predecessor's formal claim concerns all groups. Its hidden singleton has probability \(2^{-n}\); protecting it requires \(\gamma\le2^{-n}\), where a polynomial in \(1/\gamma\) can already be exponential in \(n\). The earlier argument supplies a correct sampler lemma for a clocked prefix. Section 4 of this release supplies the additional order-of-construction argument needed to apply that lemma to unknown ensembles. [Proof](proof.md)
